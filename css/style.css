@@ -410,8 +410,8 @@ dialog::backdrop { background: rgba(20, 16, 14, .55); }
   .paper-58 .rcpt .payable { font-size: 14px; }
   .paper-58 .rcpt .qr-row { flex-direction: column; text-align: center; }
   .paper-58 .rcpt .qr { width: 45%; }
-  .paper-58 .kot .kot-where { font-size: 32px; }
-  .paper-58 .kot .kot-items td { font-size: 19px; }
+  .paper-58 .kot .kot-where { font-size: 22px; }
+  .paper-58 .kot .kot-items td { font-size: 22px; }
 
   /* ---- kitchen ticket ---- */
   .kot { font-size: 16px; }
@@ -419,13 +419,13 @@ dialog::backdrop { background: rgba(20, 16, 14, .55); }
   .kot .kot-top { display: flex; justify-content: space-between; font-size: 12px; font-weight: 900; letter-spacing: 1.5px; padding-bottom: 3px; }
   .kot .kot-head { display: flex; justify-content: space-between; align-items: center; background: #000; color: #fff; padding: 5px 7px; font-weight: 900; font-size: 20px; letter-spacing: 1px; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   .kot .kot-addon { margin-top: 4px; border: 2px solid #000; text-align: center; font-weight: 800; padding: 3px; letter-spacing: 1px; }
-  .kot .kot-where { text-align: center; font-size: 40px; font-weight: 900; padding: 6px 0 0; letter-spacing: 1px; line-height: 1.1; }
+  .kot .kot-where { text-align: center; font-size: 26px; font-weight: 900; padding: 6px 0 0; letter-spacing: 1px; line-height: 1.1; }
   .kot .kot-cust { text-align: center; font-size: 16px; font-weight: 900; }
   .kot .kot-meta { display: flex; justify-content: space-between; font-size: 13px; padding: 4px 0; border-bottom: 2px solid #000; }
   .kot .kot-items { width: 100%; border-collapse: collapse; margin: 2px 0 4px; }
-  .kot .kot-items td { padding: 6px 0; border-bottom: 1px dashed #000; vertical-align: top; font-size: 22px; font-weight: 900; line-height: 1.2; }
-  .kot .kot-items td.q { width: 11mm; font-size: 26px; }
-  .kot .kot-items td small { display: block; font-size: 17px; font-weight: 900; margin-top: 2px; }
+  .kot .kot-items td { padding: 6px 0; border-bottom: 1px dashed #000; vertical-align: top; font-size: 26px; font-weight: 900; line-height: 1.2; }
+  .kot .kot-items td.q { width: 12mm; font-size: 30px; }
+  .kot .kot-items td small { display: block; font-size: 20px; font-weight: 900; margin-top: 2px; }
   .kot .kot-items td.tick { width: 7mm; text-align: right; }
   .kot .kot-items td.tick span { display: inline-block; width: 13px; height: 13px; border: 1.5px solid #000; border-radius: 2px; }
   .kot .kot-note { border: 1.5px solid #000; padding: 4px 6px; margin: 5px 0; font-size: 16px; font-weight: 900; }
