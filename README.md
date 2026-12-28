@@ -56,6 +56,7 @@ Roles:
 |---|---|
 | `owner` | Everything, including Reports, Menu & prices, Settings, cancelling orders, editing loyalty stamps |
 | `cashier` | Order & billing, Kitchen, Delivery, Customers |
+| `order_taker` | New order screen only — can create orders, but cannot open bills, reports, settings or staff management |
 | `kitchen` | Kitchen display only |
 | `rider` | Delivery list only |
 
@@ -71,6 +72,12 @@ A login without an active profile can't see or change anything, even if it signs
 **Reset a password:** Authentication → Users → open the user → set a new password. Staff can also change their own from the **Me** button in the app.
 
 ---
+
+### Owner account and staff roles
+
+The Owner login email for this KAFEO POS is **mianehsanullah022@gmail.com**. Create that email under **Supabase → Authentication → Users → Add user** (or confirm it already exists), then run [`supabase/migrations/011_staff_roles_owner.sql`](supabase/migrations/011_staff_roles_owner.sql) in **SQL Editor**. The migration links that Auth user to an active `owner` profile and enables the `order_taker` role. It does not create passwords or send invitations.
+
+For staff added later, create each Auth user in Supabase and insert their profile with one of these roles: `cashier`, `order_taker`, `rider`, or `kitchen`. Use a unique email and password per person. An `order_taker` can open only **New order**; a `rider` can open only **Delivery**.
 
 ## Step 4 — Connect the app to the database (2 min)
 
