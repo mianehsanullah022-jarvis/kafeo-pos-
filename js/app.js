@@ -1,19 +1,19 @@
 // KAFEO POS — the app. Screens: Order, Kitchen, Delivery, Loyalty, Reports, Menu, Settings.
-import { SUPABASE_URL, SUPABASE_ANON_KEY, APP_VERSION } from './config.js?v=2026.12.23-2338';
-import { createDemoApi, DEMO_EMAILS, DEMO_PASSWORD } from './api-demo.js?v=2026.12.23-2338';
-import { DEFAULT_SETTINGS } from './menu-seed.js?v=2026.12.23-2338';
+import { SUPABASE_URL, SUPABASE_ANON_KEY, APP_VERSION } from './config.js?v=2026.12.28-1700';
+import { createDemoApi, DEMO_EMAILS, DEMO_PASSWORD } from './api-demo.js?v=2026.12.28-1700';
+import { DEFAULT_SETTINGS } from './menu-seed.js?v=2026.12.28-1700';
 import {
   fmt, num, TYPE_LABEL, STATUS_LABEL, PAY_METHODS, PAY_LATER, EXP_METHODS, isPayLater, isDigital, taxRateFor, lineDiscount, computeBill, discountShare,
   cashSuggestions, bmsmReward, loyaltyAfterPayment, rewardReady, cleanPhone, phoneOk, waLink, summarize, incentives,
   minutesSince, startOfDay
-} from './logic.js?v=2026.12.23-2338';
-import { REPORTS, REPORT_GROUPS, toHtml, toThermal, toCsv, toPdfDoc, dt as rdt } from './reports.js?v=2026.12.23-2338';
-import { pdfBlob } from './pdf.js?v=2026.12.23-2338';
-import { KAFEO_STOCK, KAFEO_RECIPES, DRINK_SIZES } from './kafeo-inventory.js?v=2026.12.23-2338';
+} from './logic.js?v=2026.12.28-1700';
+import { REPORTS, REPORT_GROUPS, toHtml, toThermal, toCsv, toPdfDoc, dt as rdt } from './reports.js?v=2026.12.28-1700';
+import { pdfBlob } from './pdf.js?v=2026.12.28-1700';
+import { KAFEO_STOCK, KAFEO_RECIPES, DRINK_SIZES } from './kafeo-inventory.js?v=2026.12.28-1700';
 
 const LIVE = !!(SUPABASE_URL && SUPABASE_ANON_KEY);
 const api = LIVE
-  ? (await import('./api-supabase.js?v=2026.12.23-2338')).createSupabaseApi(SUPABASE_URL, SUPABASE_ANON_KEY)
+  ? (await import('./api-supabase.js?v=2026.12.28-1700')).createSupabaseApi(SUPABASE_URL, SUPABASE_ANON_KEY)
   : createDemoApi();
 
 const CAFE = { address: '97-Shadman-1, Shadman Chowk, Jail Road, Lahore', phone: '0304 2077720', web: 'kafeo.com.pk', insta: '@kafeo_official' };
@@ -94,7 +94,7 @@ async function shrinkImage(file) {
 
 const ROUTES = [
   { id: 'dashboard', label: 'Dashboard', roles: ['owner'], icon: 'dash' },
-  { id: 'order', label: 'New order', roles: ['owner', 'cashier'], icon: 'order' },
+  { id: 'order', label: 'New order', roles: ['owner', 'cashier', 'order_taker'], icon: 'order' },
   { id: 'orders', label: 'Orders', roles: ['owner', 'cashier'], icon: 'bills' },
   { id: 'kitchen', label: 'Kitchen', roles: ['owner', 'cashier', 'kitchen'] },
   { id: 'delivery', label: 'Delivery', roles: ['owner', 'cashier', 'rider'] },
@@ -132,7 +132,7 @@ const takers = () => (S.settings.order_takers || []).filter(Boolean);
 const takerOf = (o) => o?.meta?.taker || '';
 const isOwner = () => role() === 'owner';
 const canSee = (id) => ROUTES.find((r) => r.id === id)?.roles.includes(role());
-const homeRoute = () => ({ owner: 'order', cashier: 'order', kitchen: 'kitchen', rider: 'delivery' }[role()] || 'order');
+const homeRoute = () => ({ owner: 'order', cashier: 'order', order_taker: 'order', kitchen: 'kitchen', rider: 'delivery' }[role()] || 'order');
 const req = () => Number(S.settings.loyalty_stamps) || 5;
 const loyalPct = () => Number(S.settings.loyalty_discount_pct) || 50;
 
