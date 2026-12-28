@@ -9,7 +9,7 @@
 create table if not exists public.profiles (
   id uuid primary key references auth.users (id) on delete cascade,
   name text not null,
-  role text not null check (role in ('owner', 'cashier', 'kitchen', 'rider')),
+  role text not null check (role in ('owner', 'cashier', 'order_taker', 'kitchen', 'rider')),
   active boolean not null default true,
   created_at timestamptz not null default now()
 );
